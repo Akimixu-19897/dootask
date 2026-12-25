@@ -14,7 +14,7 @@ class Doo
     /**
      * 加载Doo实例
      * - 如果已经存在，则直接返回
-     * - 否则，创建一个新的FFI实例，并初始化
+     * - 否则，创建一个本地认证实例，并初始化
      * @param $token
      * @param $language
      * @return DooSo
@@ -33,7 +33,9 @@ class Doo
         $instance = new DooSo($token, $language);
 
         RequestContext::set(self::DOO_INSTANCE, $instance);
-        RequestContext::set(self::DOO_LANGUAGE, $language);
+        if ($language !== null) {
+            RequestContext::set(self::DOO_LANGUAGE, $language);
+        }
 
         return $instance;
     }
@@ -98,6 +100,9 @@ class Doo
      */
     public static function licenseBindingError(array $info): ?string
     {
+        if (($info['mode'] ?? null) === 'local') {
+            return null;
+        }
         $people = (int)($info['people'] ?? 0);
         if (!($people === 0 || $people > 3)) {
             return null;

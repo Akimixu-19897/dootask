@@ -5,6 +5,9 @@ return [
     // 系统设置开关：设为 'disabled' 时禁止通过接口修改系统设置（SystemController）
     'system_setting' => env('SYSTEM_SETTING'),
 
+    // 本地认证 Token 签名密钥；留空时使用 APP_KEY
+    'auth_secret' => env('AUTH_SECRET'),
+
     // 许可证显示开关：设为 'hidden' 时隐藏系统许可证信息（Doo::license）
     'system_license' => env('SYSTEM_LICENSE'),
 

@@ -20,13 +20,15 @@ prerequisites:
   - 需要进入「系统设置」→「License」页面（仅管理员可见）
   - 保存 License 仅超级管理员（第一个注册用户）可执行
 negative:
-  - 不能在终端外部直接编辑 License 文件，必须走管理端 API
-  - 一份 License 仅对当前终端的 SN + MAC 有效，换机或换网卡需重新申请
-  - 不支持把 License 拆给多个独立部署共享
-last_verified: v1.7.91
+  - 当前本地认证构建不需要申请或导入官方 License
+  - 本地认证构建的 `type=save` 不开放官方 License 保存
+  - 以下官方申请流程仅适用于仍运行 doo.so 的上游版本
+last_verified: v1.13.0
 ---
 
 # 申请与录入 License
+
+> 当前分支使用本地独立认证，License 页显示 `mode=local`、`people=0`（无限制），不需要申请或粘贴官方 License。下面的流程仅作为上游官方版本的参考。
 
 > 本文介绍**离线授权**（手动粘贴 License 原文）。License 页现有「离线授权 / 在线授权」两个 Tab，
 > 用 App Store 账号登录自助签发并自动续期的方式见 [[license.online.howto]]。
@@ -77,4 +79,4 @@ last_verified: v1.7.91
 ## 不支持
 - 普通管理员能看 License 信息但不能保存；只有超级管理员（id=1）能 save
 - 不支持上传文件方式，仅接受文本字段
-- 3 人以下的部署不强制 License，但用户数严格限制为 3
+- 当前本地认证构建不限制用户人数，也不接受官方 License 原文

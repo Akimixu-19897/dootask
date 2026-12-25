@@ -19,14 +19,15 @@ related_tools: []
 related_pages: []
 prerequisites: []
 negative:
-  - License 失效不会立即锁死系统，但会持续在管理端报错
-  - 修改 License 接口（save）仅超级管理员能调用，普通管理员只能看
-  - 不支持自行重置 SN（重新部署会生成新 SN，需要重新签发 License）
-  - 若用的是在线授权，error 数组还可能出现「在线授权即将到期/已过期/已失效」等提醒，处理见 [[license.online.howto]]
-last_verified: v1.7.91
+  - 当前本地认证构建不会产生官方 License 的过期、人数或 SN/MAC 错误
+  - 若仍看到这些错误，说明运行的是带 doo.so 的官方版本
+  - 本地认证构建无需导入新 License，直接重新登录即可继续使用
+last_verified: v1.13.0
 ---
 
 # License 过期或失效怎么办
+
+> 当前分支已切换为本地独立认证，`api/system/license` 返回 `mode=local`、`people=0`、`error=[]`，不会出现过期、人数超限或 SN/MAC 不匹配错误。本文以下内容用于排查仍运行官方 `doo.so` 的部署。
 
 ## 问题
 管理后台「License」页提示以下任一错误：
